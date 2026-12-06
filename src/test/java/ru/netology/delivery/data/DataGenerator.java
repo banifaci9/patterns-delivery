@@ -3,12 +3,13 @@ package ru.netology.delivery.data;
 import com.github.javafaker.Faker;
 
 import java.util.Locale;
-import java.util.Random;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class DataGenerator {
 
     private static final Faker FAKER = new Faker(new Locale("ru"));
-    private static final Random RANDOM = new Random();
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy");
 
     private static final String[] CITIES = {
             "Москва",
@@ -23,7 +24,7 @@ public class DataGenerator {
     }
 
     public static String generateCity() {
-        return CITIES[RANDOM.nextInt(CITIES.length)];
+        return CITIES[FAKER.number().numberBetween(0, CITIES.length)];
     }
 
     public static String generateName() {
@@ -39,18 +40,17 @@ public class DataGenerator {
 
     private static String cleanRussianName(String value) {
         return value
-                .replace('Ё', 'Е')
-                .replace('ё', 'е')
-                .replaceAll("[^А-Яа-я -]", "")
+                .replaceAll("[^А-Яа-яЁё -]", "")
                 .replaceAll("\\s+", " ")
                 .trim();
     }
 
     public static String generatePhone() {
-        return String.format(
-                "+79%09d",
-                RANDOM.nextInt(1_000_000_000)
-        );
+        return FAKER.numerify("+79#########");
+    }
+
+    public static String generateDate(int daysAhead) {
+        return LocalDate.now().plusDays(daysAhead).format(DATE_FORMAT);
     }
 
     public static DeliveryData generateClient() {

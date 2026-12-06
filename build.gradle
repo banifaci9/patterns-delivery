@@ -28,6 +28,5 @@ tasks.withType(JavaCompile).configureEach {
 test {
     useJUnitPlatform()
     systemProperty 'file.encoding', 'UTF-8'
-    systemProperty 'selenide.headless',
-            System.getProperty('selenide.headless', 'false')
+    systemProperty 'selenide.headless', System.getProperty('selenide.headless')
 }

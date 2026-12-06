@@ -24,35 +24,11 @@ jobs:
           distribution: temurin
           java-version: '11'
 
-      - name: Start application and run tests
-        run: |
-          chmod +x gradlew
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
 
-          java -jar artifacts/app-replan-delivery.jar > app.log 2>&1 &
-          APP_PID=$!
-          trap 'kill "$APP_PID" 2>/dev/null || true' EXIT
+      - name: Start SUT
+        run: java -jar ./artifacts/app-replan-delivery.jar &
 
-          for i in {1..30}; do
-            if curl -fsS http://localhost:9999/ > /dev/null; then
-              echo "Application is ready"
-              break
-            fi
-
-            if [ "$i" -eq 30 ]; then
-              echo "Application failed to start"
-              cat app.log
-              exit 1
-            fi
-
-            sleep 2
-          done
-
-          ./gradlew clean test --no-daemon
-
-      - name: Upload test report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-report
-          path: build/reports/tests/test/
-          if-no-files-found: ignore
+      - name: Build with Gradle
+        run: ./gradlew test --info -Dselenide.headless=true

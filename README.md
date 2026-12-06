@@ -1,5 +1,7 @@
 # Patterns — заказ доставки карты
 
+[![Delivery Tests](https://github.com/banifaci9/patterns-delivery/actions/workflows/gradle.yml/badge.svg)](https://github.com/banifaci9/patterns-delivery/actions/workflows/gradle.yml)
+
 Автотест для задачи №1 занятия «2.3. Patterns» (Netology).
 
 ## Стек
@@ -50,6 +52,5 @@ patterns-delivery/
 .\gradlew.bat clean test -Dselenide.headless=true
 ```
 
-Тест создаёт заявку на одну дату, затем выбирает другую дату через календарь,
-повторно отправляет форму, подтверждает перепланирование и проверяет дату
-в уведомлении об успешной операции.
+Тест создаёт заявку на одну дату, затем вводит другую дату текстом,
+повторно отправляет форму, подтверждает перепланирование и проверяет полный текст уведомления об успешной операции с новой датой.
