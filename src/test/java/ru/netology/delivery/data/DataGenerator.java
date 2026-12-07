@@ -28,21 +28,7 @@ public class DataGenerator {
     }
 
     public static String generateName() {
-        String lastName = cleanRussianName(FAKER.name().lastName());
-        String firstName = cleanRussianName(FAKER.name().firstName());
-
-        if (lastName.isEmpty() || firstName.isEmpty()) {
-            return "Иван Петров";
-        }
-
-        return lastName + " " + firstName;
-    }
-
-    private static String cleanRussianName(String value) {
-        return value
-                .replaceAll("[^А-Яа-яЁё -]", "")
-                .replaceAll("\\s+", " ")
-                .trim();
+        return FAKER.name().lastName() + " " + FAKER.name().firstName();
     }
 
     public static String generatePhone() {
